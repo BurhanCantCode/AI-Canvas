@@ -4,257 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visual AI Canvas - Draw, Explain, Build</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        .container {
-            display: flex;
-            height: 100vh;
-        }
-
-        .canvas-section {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: white;
-            margin: 20px;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-
-        .canvas-header {
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 15px 15px 0 0;
-            border-bottom: 2px solid #e9ecef;
-        }
-
-        .canvas-header h1 {
-            color: #495057;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        .canvas-header p {
-            color: #6c757d;
-            font-size: 14px;
-        }
-
-        .canvas-container {
-            flex: 1;
-            position: relative;
-            margin: 20px;
-            border: 2px dashed #dee2e6;
-            border-radius: 10px;
-            background: #fafafa;
-        }
-
-        #drawingCanvas {
-            width: 100%;
-            height: 100%;
-            cursor: crosshair;
-            border-radius: 8px;
-        }
-
-        .controls {
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 0 0 15px 15px;
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 14px;
-        }
-
-        .btn-primary {
-            background: #007bff;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #0056b3;
-            transform: translateY(-2px);
-        }
-
-        .btn-success {
-            background: #28a745;
-            color: white;
-        }
-
-        .btn-success:hover {
-            background: #1e7e34;
-            transform: translateY(-2px);
-        }
-
-        .btn-danger {
-            background: #dc3545;
-            color: white;
-        }
-
-        .btn-danger:hover {
-            background: #c82333;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: #6c757d;
-            color: white;
-        }
-
-        .btn-secondary:hover {
-            background: #545b62;
-            transform: translateY(-2px);
-        }
-
-        .ai-section {
-            width: 400px;
-            background: white;
-            margin: 20px 20px 20px 0;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .ai-header {
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 15px 15px 0 0;
-        }
-
-        .ai-header h2 {
-            font-size: 20px;
-            margin-bottom: 5px;
-        }
-
-        .ai-content {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-        }
-
-        .ai-response {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border-left: 4px solid #007bff;
-        }
-
-        .ai-response h4 {
-            color: #495057;
-            margin-bottom: 10px;
-        }
-
-        .ai-response p {
-            color: #6c757d;
-            line-height: 1.6;
-        }
-
-        .status {
-            padding: 10px 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            font-weight: 500;
-        }
-
-        .status.recording {
-            background: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffeaa7;
-        }
-
-        .status.processing {
-            background: #d1ecf1;
-            color: #0c5460;
-            border: 1px solid #bee5eb;
-        }
-
-        .status.ready {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-
-        .color-picker {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .color-option {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            border: 3px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .color-option.active {
-            border-color: #007bff;
-            transform: scale(1.1);
-        }
-
-        .brush-size {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brush-size input {
-            width: 100px;
-        }
-
-        .generated-content {
-            background: #e3f2fd;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 15px;
-            border: 1px solid #bbdefb;
-        }
-
-        .generated-content h4 {
-            color: #1976d2;
-            margin-bottom: 10px;
-        }
-
-        .generated-content pre {
-            background: #f5f5f5;
-            padding: 10px;
-            border-radius: 5px;
-            overflow-x: auto;
-            font-size: 12px;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <!-- Canvas Section -->
         <div class="canvas-section">
             <div class="canvas-header">
-                <h1>🎨 Visual AI Canvas</h1>
+                <h1>Visual AI Canvas</h1>
                 <p>Draw your idea, explain it with your voice, and watch AI respond by talking back or building something for you!</p>
             </div>
             
@@ -264,44 +21,46 @@
             
             <div class="controls">
                 <div class="color-picker">
-                    <span>Colors:</span>
-                    <div class="color-option active" data-color="#000000" style="background: #000000;"></div>
-                    <div class="color-option" data-color="#ff0000" style="background: #ff0000;"></div>
-                    <div class="color-option" data-color="#00ff00" style="background: #00ff00;"></div>
-                    <div class="color-option" data-color="#0000ff" style="background: #0000ff;"></div>
-                    <div class="color-option" data-color="#ffff00" style="background: #ffff00;"></div>
-                    <div class="color-option" data-color="#ff00ff" style="background: #ff00ff;"></div>
+                    <span>Colors</span>
+                    <div class="color-options">
+                        <div class="color-option active" data-color="#000000" style="background: #000000;"></div>
+                        <div class="color-option" data-color="#ef4444" style="background: #ef4444;"></div>
+                        <div class="color-option" data-color="#22c55e" style="background: #22c55e;"></div>
+                        <div class="color-option" data-color="#3b82f6" style="background: #3b82f6;"></div>
+                        <div class="color-option" data-color="#eab308" style="background: #eab308;"></div>
+                        <div class="color-option" data-color="#a855f7" style="background: #a855f7;"></div>
+                    </div>
                 </div>
                 
                 <div class="brush-size">
-                    <span>Size:</span>
+                    <span>Size</span>
                     <input type="range" id="brushSize" min="1" max="20" value="3">
                     <span id="brushSizeValue">3px</span>
                 </div>
                 
-                <button class="btn btn-danger" id="clearCanvas">Clear</button>
-                <button class="btn btn-secondary" id="undoLast">Undo</button>
+                <button class="btn btn-destructive btn-sm" id="clearCanvas">Clear</button>
+                <button class="btn btn-outline btn-sm" id="undoLast">Undo</button>
             </div>
         </div>
 
         <!-- AI Section -->
         <div class="ai-section">
             <div class="ai-header">
-                <h2>🤖 AI Assistant</h2>
+                <h2>AI Assistant</h2>
                 <p>Ready to interpret your drawings and voice</p>
             </div>
             
             <div class="ai-content">
                 <div class="status ready" id="status">
-                    ✅ Ready to listen and interpret
+                    Ready to listen and interpret
                 </div>
                 
-                <button class="btn btn-primary" id="startRecording" style="width: 100%; margin-bottom: 15px;">
-                    🎤 Start Explaining Your Drawing
+                <button class="btn btn-primary btn-lg" id="startRecording">
+                    Start Explaining Your Drawing
                 </button>
                 
-                <button class="btn btn-success" id="processDrawing" style="width: 100%; margin-bottom: 15px;">
-                    🚀 Let AI Respond
+                <button class="btn btn-secondary btn-lg" id="processDrawing">
+                    Let AI Respond
                 </button>
                 
                 <div id="aiResponses"></div>
@@ -438,9 +197,9 @@
                     mediaRecorder.start();
                     isRecording = true;
                     
-                    document.getElementById('status').innerHTML = '🎤 Recording... Speak now!';
+                    document.getElementById('status').innerHTML = 'Recording... Speak now!';
                     document.getElementById('status').className = 'status recording';
-                    this.textContent = '⏹️ Stop Recording';
+                    this.textContent = 'Stop Recording';
                 } catch (error) {
                     console.error('Error accessing microphone:', error);
                     alert('Could not access microphone. Please check permissions.');
@@ -449,9 +208,9 @@
                 mediaRecorder.stop();
                 isRecording = false;
                 
-                document.getElementById('status').innerHTML = '🔄 Processing your explanation...';
+                document.getElementById('status').innerHTML = 'Processing your explanation...';
                 document.getElementById('status').className = 'status processing';
-                this.textContent = '🎤 Start Explaining Your Drawing';
+                this.textContent = 'Start Explaining Your Drawing';
             }
         });
 
@@ -459,7 +218,7 @@
         document.getElementById('processDrawing').addEventListener('click', async function() {
             const drawingData = canvas.toDataURL();
             
-            document.getElementById('status').innerHTML = '🤖 AI is analyzing your drawing and explanation...';
+            document.getElementById('status').innerHTML = 'AI is analyzing your drawing and explanation...';
             document.getElementById('status').className = 'status processing';
             
             try {
@@ -468,8 +227,8 @@
                 displayAIResponse(response);
             } catch (error) {
                 console.error('Error processing drawing:', error);
-                document.getElementById('status').innerHTML = '❌ Error processing. Please try again.';
-                document.getElementById('status').className = 'status ready';
+                document.getElementById('status').innerHTML = 'Error processing. Please try again.';
+                document.getElementById('status').className = 'status error';
             }
         });
 
@@ -497,10 +256,10 @@ function createYourIdea() {
     const ctx = canvas.getContext('2d');
     
     // Your idea implemented in code
-    ctx.fillStyle = '#4CAF50';
+    ctx.fillStyle = '#22c55e';
     ctx.fillRect(50, 50, 200, 100);
     
-    ctx.fillStyle = '#2196F3';
+    ctx.fillStyle = '#3b82f6';
     ctx.beginPath();
     ctx.arc(150, 100, 30, 0, 2 * Math.PI);
     ctx.fill();
@@ -521,14 +280,14 @@ createYourIdea();`
             responseDiv.className = 'ai-response';
             
             responseDiv.innerHTML = `
-                <h4>🤖 AI Response</h4>
+                <h4>AI Response</h4>
                 <p>${response.content}</p>
             `;
             
             if (response.suggestions) {
-                responseDiv.innerHTML += '<ul style="margin-top: 10px;">';
+                responseDiv.innerHTML += '<ul>';
                 response.suggestions.forEach(suggestion => {
-                    responseDiv.innerHTML += `<li style="margin: 5px 0; color: #6c757d;">${suggestion}</li>`;
+                    responseDiv.innerHTML += `<li>${suggestion}</li>`;
                 });
                 responseDiv.innerHTML += '</ul>';
             }
@@ -539,13 +298,13 @@ createYourIdea();`
                 const generatedDiv = document.createElement('div');
                 generatedDiv.className = 'generated-content';
                 generatedDiv.innerHTML = `
-                    <h4>🚀 Generated Code</h4>
+                    <h4>Generated Code</h4>
                     <pre>${response.generatedCode}</pre>
                 `;
                 document.getElementById('generatedContent').appendChild(generatedDiv);
             }
             
-            document.getElementById('status').innerHTML = '✅ Ready for your next idea!';
+            document.getElementById('status').innerHTML = 'Ready for your next idea!';
             document.getElementById('status').className = 'status ready';
         }
 
@@ -553,7 +312,7 @@ createYourIdea();`
             // Here you would send the audio to a speech-to-text service
             // For now, we'll simulate it
             console.log('Audio recorded:', audioBlob);
-            document.getElementById('status').innerHTML = '🎯 Voice explanation captured! Now click "Let AI Respond"';
+            document.getElementById('status').innerHTML = 'Voice explanation captured! Now click "Let AI Respond"';
             document.getElementById('status').className = 'status ready';
         }
 
